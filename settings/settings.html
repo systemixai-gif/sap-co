@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="settings-container">
+        <div class="settings-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">A</div>
+                    <div class="logo-text">
+                        <h1>ARIA Settings</h1>
+                        <p>Configure your AI business automation assistant</p>
+                    </div>
+                </div>
+                <div class="status-section">
+                    <div class="connection-status" id="connectionStatus">
+                        <div class="status-dot"></div>
+                        <span>Checking connection...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-content">
+            <div class="settings-sidebar">
+                <nav class="settings-nav">
+                    <button class="nav-item active" data-section="general">
+                        <span class="nav-icon">⚙️</span>
+                        General
+                    </button>
+                    <button class="nav-item" data-section="integrations">
+                        <span class="nav-icon">🔗</span>
+                        Integrations
+                    </button>
+                    <button class="nav-item" data-section="ai">
+                        <span class="nav-icon">🤖</span>
+                        AI Settings
+                    </button>
+                    <button class="nav-item" data-section="privacy">
+                        <span class="nav-icon">🔒</span>
+                        Privacy
+                    </button>
+                    <button class="nav-item" data-section="about">
+                        <span class="nav-icon">ℹ️</span>
+                        About
+                    </button>
+                </nav>
+            </div>
+
+            <div class="settings-main">
+                <!-- General Settings -->
+                <div class="settings-section active" id="general">
+                    <h2>General Settings</h2>
+                    
+                    <div class="setting-group">
+                        <h3>Widget Behavior</h3>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="autoShow" checked>
+                                <span class="checkmark"></span>
+                                Auto-show widget on supported pages
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="voiceEnabled" checked>
+                                <span class="checkmark"></span>
+                                Enable voice commands
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="notifications" checked>
+                                <span class="checkmark"></span>
+                                Show desktop notifications
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Widget Position</h3>
+                        <div class="setting-item">
+                            <label for="widgetPosition">Default position:</label>
+                            <select id="widgetPosition">
+                                <option value="top-right">Top Right</option>
+                                <option value="top-left">Top Left</option>
+                                <option value="bottom-right">Bottom Right</option>
+                                <option value="bottom-left">Bottom Left</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Keyboard Shortcuts</h3>
+                        <div class="setting-item">
+                            <label for="toggleShortcut">Toggle ARIA widget:</label>
+                            <input type="text" id="toggleShortcut" value="Ctrl+Alt+A" readonly>
+                            <button class="btn-secondary" id="changeShortcut">Change</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integrations Settings -->
+                <div class="settings-section" id="integrations">
+                    <h2>Platform Integrations</h2>
+                    
+                    <div class="integration-list">
+                        <div class="integration-card" data-platform="salesforce">
+                            <div class="integration-header">
+                                <div class="integration-info">
+                                    <div class="integration-icon">🏢</div>
+                                    <div class="integration-details">
+                                        <h3>Salesforce</h3>
+                                        <p>CRM and sales automation</p>
+                                    </div>
+                                </div>
+                                <div class="integration-status">
+                                    <div class="status-indicator disconnected"></div>
+                                    <button class="btn-primary connect-btn">Connect</button>
+                                </div>
+                            </div>
+                            <div class="integration-features">
+                                <span class="feature-tag">Lead Management</span>
+                                <span class="feature-tag">Opportunity Tracking</span>
+                                <span class="feature-tag">Report Generation</span>
+                            </div>
+                        </div>
+
+                        <div class="integration-card" data-platform="hubspot">
+                            <div class="integration-header">
+                                <div class="integration-info">
+                                    <div class="integration-icon">🎯</div>
+                                    <div class="integration-details">
+                                        <h3>HubSpot</h3>
+                                        <p>Marketing automation and CRM</p>
+                                    </div>
+                                </div>
+                                <div class="integration-status">
+                                    <div class="status-indicator disconnected"></div>
+                                    <button class="btn-primary connect-btn">Connect</button>
+                                </div>
+                            </div>
+                            <div class="integration-features">
+                                <span class="feature-tag">Email Marketing</span>
+                                <span class="feature-tag">Lead Scoring</span>
+                                <span class="feature-tag">Campaign Analytics</span>
+                            </div>
+                        </div>
+
+                        <div class="integration-card" data-platform="slack">
+                            <div class="integration-header">
+                                <div class="integration-info">
+                                    <div class="integration-icon">💬</div>
+                                    <div class="integration-details">
+                                        <h3>Slack</h3>
+                                        <p>Team communication and collaboration</p>
+                                    </div>
+                                </div>
+                                <div class="integration-status">
+                                    <div class="status-indicator disconnected"></div>
+                                    <button class="btn-primary connect-btn">Connect</button>
+                                </div>
+                            </div>
+                            <div class="integration-features">
+                                <span class="feature-tag">Message Automation</span>
+                                <span class="feature-tag">Channel Management</span>
+                                <span class="feature-tag">Team Analytics</span>
+                            </div>
+                        </div>
+
+                        <div class="integration-card" data-platform="teams">
+                            <div class="integration-header">
+                                <div class="integration-info">
+                                    <div class="integration-icon">👥</div>
+                                    <div class="integration-details">
+                                        <h3>Microsoft Teams</h3>
+                                        <p>Enterprise collaboration platform</p>
+                                    </div>
+                                </div>
+                                <div class="integration-status">
+                                    <div class="status-indicator disconnected"></div>
+                                    <button class="btn-primary connect-btn">Connect</button>
+                                </div>
+                            </div>
+                            <div class="integration-features">
+                                <span class="feature-tag">Meeting Automation</span>
+                                <span class="feature-tag">File Management</span>
+                                <span class="feature-tag">Team Coordination</span>
+                            </div>
+                        </div>
+
+                        <div class="integration-card" data-platform="zoom">
+                            <div class="integration-header">
+                                <div class="integration-info">
+                                    <div class="integration-icon">📹</div>
+                                    <div class="integration-details">
+                                        <h3>Zoom</h3>
+                                        <p>Video conferencing and webinars</p>
+                                    </div>
+                                </div>
+                                <div class="integration-status">
+                                    <div class="status-indicator disconnected"></div>
+                                    <button class="btn-primary connect-btn">Connect</button>
+                                </div>
+                            </div>
+                            <div class="integration-features">
+                                <span class="feature-tag">Meeting Scheduling</span>
+                                <span class="feature-tag">Recording Management</span>
+                                <span class="feature-tag">Participant Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Settings -->
+                <div class="settings-section" id="ai">
+                    <h2>AI Configuration</h2>
+                    
+                    <div class="setting-group">
+                        <h3>Learning Preferences</h3>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="learningEnabled" checked>
+                                <span class="checkmark"></span>
+                                Enable AI learning from my actions
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="suggestionEnabled" checked>
+                                <span class="checkmark"></span>
+                                Show AI-powered suggestions
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Automation Level</h3>
+                        <div class="setting-item">
+                            <label for="automationLevel">Automation aggressiveness:</label>
+                            <select id="automationLevel">
+                                <option value="conservative">Conservative - Ask before actions</option>
+                                <option value="balanced" selected>Balanced - Auto-execute safe actions</option>
+                                <option value="aggressive">Aggressive - Maximum automation</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Data Processing</h3>
+                        <div class="setting-item">
+                            <label for="dataRetention">Data retention period:</label>
+                            <select id="dataRetention">
+                                <option value="7">7 days</option>
+                                <option value="30" selected>30 days</option>
+                                <option value="90">90 days</option>
+                                <option value="365">1 year</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy Settings -->
+                <div class="settings-section" id="privacy">
+                    <h2>Privacy & Security</h2>
+                    
+                    <div class="setting-group">
+                        <h3>Data Collection</h3>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="analyticsEnabled" checked>
+                                <span class="checkmark"></span>
+                                Allow usage analytics to improve ARIA
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="crashReports" checked>
+                                <span class="checkmark"></span>
+                                Send crash reports and error logs
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Data Management</h3>
+                        <div class="setting-item">
+                            <button class="btn-secondary" id="exportData">Export My Data</button>
+                            <p class="setting-description">Download all your ARIA data and settings</p>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn-danger" id="clearData">Clear All Data</button>
+                            <p class="setting-description">Remove all stored data and reset ARIA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Section -->
+                <div class="settings-section" id="about">
+                    <h2>About ARIA</h2>
+                    
+                    <div class="about-content">
+                        <div class="about-logo">
+                            <div class="logo-large">A</div>
+                        </div>
+                        
+                        <div class="about-info">
+                            <h3>ARIA - Autonomous Rapid Intelligence Assistant</h3>
+                            <p class="version">Version 1.0.0</p>
+                            <p class="description">
+                                ARIA is your AI-powered business automation assistant that learns from your 
+                                workflow patterns and automates repetitive tasks across all your business applications.
+                            </p>
+                        </div>
+
+                        <div class="about-stats">
+                            <div class="stat-card">
+                                <div class="stat-number" id="tasksAutomated">0</div>
+                                <div class="stat-label">Tasks Automated</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="timeSaved">0h</div>
+                                <div class="stat-label">Time Saved</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="platformsConnected">0</div>
+                                <div class="stat-label">Platforms Connected</div>
+                            </div>
+                        </div>
+
+                        <div class="about-links">
+                            <a href="#" class="link-btn" id="documentation">📚 Documentation</a>
+                            <a href="#" class="link-btn" id="support">💬 Support</a>
+                            <a href="#" class="link-btn" id="feedback">📝 Feedback</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>
+

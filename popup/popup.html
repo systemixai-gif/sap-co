@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA Assistant</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="aria-container">
+        <!-- Header -->
+        <div class="aria-header">
+            <div class="aria-logo">
+                <div class="logo-icon"></div>
+                <span class="logo-text">ARIA</span>
+            </div>
+            <div class="status-indicator" id="statusIndicator">
+                <div class="status-dot"></div>
+                <span class="status-text">Ready</span>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="action-btn primary" id="voiceBtn">
+                <div class="btn-icon">🎤</div>
+                <span>Voice Command</span>
+            </button>
+            <div class="action-grid">
+                <button class="action-btn" id="emailBtn">
+                    <div class="btn-icon">📧</div>
+                    <span>Email</span>
+                </button>
+                <button class="action-btn" id="reportBtn">
+                    <div class="btn-icon">📊</div>
+                    <span>Report</span>
+                </button>
+                <button class="action-btn" id="scheduleBtn">
+                    <div class="btn-icon">📅</div>
+                    <span>Schedule</span>
+                </button>
+                <button class="action-btn" id="taskBtn">
+                    <div class="btn-icon">✅</div>
+                    <span>Task</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Suggestions -->
+        <div class="suggestions-section">
+            <div class="section-header">
+                <span class="section-title">AI Suggestions</span>
+                <div class="ai-indicator">
+                    <div class="ai-pulse"></div>
+                </div>
+            </div>
+            <div class="suggestions-list" id="suggestionsList">
+                <div class="suggestion-item" data-action="email-followup">
+                    <div class="suggestion-icon">📧</div>
+                    <div class="suggestion-content">
+                        <div class="suggestion-title">Follow-up Email</div>
+                        <div class="suggestion-desc">Create follow-up for recent leads</div>
+                    </div>
+                    <div class="suggestion-confidence">92%</div>
+                </div>
+                <div class="suggestion-item" data-action="weekly-report">
+                    <div class="suggestion-icon">📊</div>
+                    <div class="suggestion-content">
+                        <div class="suggestion-title">Weekly Report</div>
+                        <div class="suggestion-desc">Generate sales performance report</div>
+                    </div>
+                    <div class="suggestion-confidence">88%</div>
+                </div>
+                <div class="suggestion-item" data-action="team-meeting">
+                    <div class="suggestion-icon">👥</div>
+                    <div class="suggestion-content">
+                        <div class="suggestion-title">Team Meeting</div>
+                        <div class="suggestion-desc">Schedule project review meeting</div>
+                    </div>
+                    <div class="suggestion-confidence">85%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Task -->
+        <div class="current-task" id="currentTask" style="display: none;">
+            <div class="task-header">
+                <span class="task-title">Processing...</span>
+                <button class="task-close" id="taskClose">×</button>
+            </div>
+            <div class="task-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Analyzing request...</div>
+            </div>
+        </div>
+
+        <!-- Integrations Status -->
+        <div class="integrations-section">
+            <div class="section-header">
+                <span class="section-title">Connected Apps</span>
+                <button class="settings-btn" id="settingsBtn">⚙️</button>
+            </div>
+            <div class="integrations-grid">
+                <div class="integration-item connected" data-platform="salesforce">
+                    <div class="integration-icon">🏢</div>
+                    <span class="integration-name">Salesforce</span>
+                    <div class="connection-status"></div>
+                </div>
+                <div class="integration-item connected" data-platform="hubspot">
+                    <div class="integration-icon">🎯</div>
+                    <span class="integration-name">HubSpot</span>
+                    <div class="connection-status"></div>
+                </div>
+                <div class="integration-item connected" data-platform="slack">
+                    <div class="integration-icon">💬</div>
+                    <span class="integration-name">Slack</span>
+                    <div class="connection-status"></div>
+                </div>
+                <div class="integration-item disconnected" data-platform="teams">
+                    <div class="integration-icon">👥</div>
+                    <span class="integration-name">Teams</span>
+                    <div class="connection-status"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="aria-footer">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value">47</span>
+                    <span class="stat-label">Tasks Today</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">3.2h</span>
+                    <span class="stat-label">Time Saved</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Recording Modal -->
+    <div class="voice-modal" id="voiceModal" style="display: none;">
+        <div class="voice-content">
+            <div class="voice-animation">
+                <div class="voice-circle"></div>
+                <div class="voice-waves">
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                </div>
+            </div>
+            <div class="voice-text">Listening...</div>
+            <div class="voice-transcript" id="voiceTranscript"></div>
+            <button class="voice-stop" id="voiceStop">Stop</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
+

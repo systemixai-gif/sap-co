@@ -1,0 +1,348 @@
+/* ARIA Chrome Extension - Content Script Styles */
+
+#aria-widget {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.aria-widget-container {
+    position: relative;
+}
+
+.aria-widget-button {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #4A90E2 0%, #667eea 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(74, 144, 226, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.aria-widget-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(74, 144, 226, 0.4);
+}
+
+.aria-logo {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    z-index: 2;
+}
+
+.aria-pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: ariaPulse 2s infinite;
+}
+
+@keyframes ariaPulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+.aria-widget-panel {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 320px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    animation: ariaSlideIn 0.3s ease;
+}
+
+@keyframes ariaSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.aria-panel-header {
+    background: linear-gradient(135deg, #4A90E2 0%, #667eea 100%);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.aria-panel-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.aria-panel-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.aria-panel-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.aria-panel-content {
+    padding: 20px;
+}
+
+.aria-action-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #4A90E2 0%, #667eea 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 16px;
+}
+
+.aria-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
+}
+
+.aria-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.aria-quick-btn {
+    aspect-ratio: 1;
+    background: #f8f9ff;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.aria-quick-btn:hover {
+    background: #e8f2ff;
+    border-color: #4A90E2;
+    transform: translateY(-2px);
+}
+
+.aria-suggestions {
+    border-top: 1px solid #f0f2f5;
+    padding-top: 16px;
+}
+
+.aria-suggestion-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 12px;
+}
+
+.aria-suggestion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.aria-suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8f9ff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.aria-suggestion-item:hover {
+    background: #e8f2ff;
+    border-color: #4A90E2;
+    transform: translateX(4px);
+}
+
+.aria-suggestion-icon {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+.aria-suggestion-text {
+    flex: 1;
+}
+
+.aria-suggestion-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 2px;
+}
+
+.aria-suggestion-desc {
+    font-size: 11px;
+    color: #7f8c8d;
+}
+
+.aria-suggestion-confidence {
+    font-size: 11px;
+    font-weight: 600;
+    color: #27ae60;
+    background: rgba(39, 174, 96, 0.1);
+    padding: 2px 6px;
+    border-radius: 8px;
+}
+
+/* Processing state */
+#aria-widget.processing .aria-widget-button {
+    animation: ariaProcessing 1s infinite;
+}
+
+@keyframes ariaProcessing {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Notifications */
+.aria-notification {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: #2c3e50;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    animation: ariaNotificationSlide 0.3s ease;
+}
+
+@keyframes ariaNotificationSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.aria-page-notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #4A90E2;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 999998;
+    animation: ariaPageNotificationSlide 0.3s ease;
+}
+
+.aria-page-notification.aria-success {
+    background: #27ae60;
+}
+
+.aria-page-notification.aria-error {
+    background: #e74c3c;
+}
+
+.aria-page-notification.aria-warning {
+    background: #f39c12;
+}
+
+@keyframes ariaPageNotificationSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .aria-widget-panel {
+        width: 280px;
+        right: -20px;
+    }
+    
+    #aria-widget {
+        right: 10px;
+        top: 10px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .aria-widget-panel {
+        background: #2c3e50;
+        color: white;
+    }
+    
+    .aria-quick-btn {
+        background: #34495e;
+        color: white;
+    }
+    
+    .aria-quick-btn:hover {
+        background: #4A90E2;
+    }
+    
+    .aria-suggestion-item {
+        background: #34495e;
+        color: white;
+    }
+    
+    .aria-suggestion-item:hover {
+        background: #4A90E2;
+    }
+}
+
